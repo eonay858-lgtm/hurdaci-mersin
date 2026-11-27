@@ -13,7 +13,7 @@ DESC = ("Mersin'in tüm ilçelerinde adresten hurda alımı: bakır, alüminyum,
         "demir, beyaz eşya. Tartım sonrası kapıda ödeme. Arı Hurda Metal: 0531 544 87 51")
 
 # Takip (boş = kapalı). Ads sitesi: gizli/sahte bağlantı, tuzak sayfa KULLANMA.
-GTM = ""
+GTM = "GTM-WD3P9JXT"
 GSC_DOGRULAMA = ""
 
 # (kod, ad, açıklama)
