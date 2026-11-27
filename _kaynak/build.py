@@ -174,19 +174,19 @@ def ana():
 <div class="ah-kahraman__yazi">
 <p class="ah-etiket">{ikon("konum")} Mersin · tüm ilçeler</p>
 <h1>Mersin hurdacı: hurdanızı <em>adresinizden</em> alalım</h1>
-<p class="ah-giris">Bakır, alüminyum, sarı, kablo, krom, demir ve beyaz eşya hurdası. Arayın, türünü söyleyin; adresinize gelip tartalım, ödemeyi yerinde yapalım.</p>
+<p class="ah-giris">Bakır, alüminyum, sarı, kablo, krom, demir ve beyaz eşya hurdası. Arayın, türünü söyleyin; adresinize gelip tartalım, ödemeyi kapıda yapalım.</p>
 <div class="ah-dugmeler">
 <a class="ah-btn ah-btn--sari ah-btn--buyuk" href="{TEL_HREF}" data-olay="arama_tiklama">{ikon("tel")}Hemen ara: {C.TEL}</a>
 <a class="ah-btn ah-btn--cizgi ah-btn--buyuk" href="{WA_HREF}" data-olay="whatsapp_tiklama" rel="noopener" target="_blank">{ikon("wa")}Fotoğraf gönder</a>
 </div>
-<ul class="ah-rozetler"><li>Adresten alım</li><li>Yerinde tartım</li><li>Ödeme teslimde</li></ul>
+<ul class="ah-rozetler"><li>Adresten alım</li><li>Yerinde tartım</li><li>Kapıda ödeme</li></ul>
 </div>
 <aside class="ah-kart" aria-label="Hızlı bilgi">
 <p class="ah-kart__ust">Hurda satmak için</p>
 <ol class="ah-kart__liste">
 <li><span>1</span>Türünü ve miktarını söyleyin</li>
 <li><span>2</span>Gelme zamanını öğrenin</li>
-<li><span>3</span>Tartım, ödeme, yükleme</li>
+<li><span>3</span>Tartım, kapıda ödeme, yükleme</li>
 </ol>
 <a class="ah-kart__tel" href="{TEL_HREF}" data-olay="arama_tiklama"><small>Arı Hurda Metal</small>{C.TEL}</a>
 </aside>
@@ -259,7 +259,7 @@ def hakkimizda():
     return sayfa("hakkimizda.html", "Hakkımızda | Arı Hurda Metal Mersin",
                  "Arı Hurda Metal, Mersin'in tüm ilçelerinde adresten hurda alımı yapar. Çalışma şeklimiz ve aldığımız hurda türleri.",
                  "Hakkımızda", f"""
-<p><strong>Arı Hurda Metal</strong>, Mersin'de ev, işyeri, şantiye ve fabrikalardan hurda alımı yapar. Hurdayı adresinizden alır, yerinde türlerine ayırıp tartar, ödemeyi teslim alırken yaparız.</p>
+<p><strong>Arı Hurda Metal</strong>, Mersin'de ev, işyeri, şantiye ve fabrikalardan hurda alımı yapar. Hurdayı adresinizden alır, yerinde türlerine ayırıp tartar, ödemeyi kapıda yaparız.</p>
 <h2>Ne alıyoruz?</h2>
 <p>{", ".join(t[1].lower() if t[0] not in ("sari",) else "sarı (pirinç)" for t in C.TURLER)} hurdaları.</p>
 <h2>Nasıl çalışıyoruz?</h2>
