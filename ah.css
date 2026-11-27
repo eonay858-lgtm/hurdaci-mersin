@@ -68,6 +68,8 @@ img,svg{max-width:100%}
 .ah-kahraman__yan--foto .ah-kart__tel{font-size:1.35rem;padding:10px 16px}
 .ah-tur.ah-tur--foto{padding:0;overflow:hidden}
 .ah-tur__foto{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.ah-tur__yer{display:grid;place-items:center;aspect-ratio:16/10;background:var(--ah-gece) url("petek.svg") center/0 no-repeat;background-image:radial-gradient(circle at 70% 20%,#3a3220,transparent 60%);color:var(--ah-bal)}
+.ah-tur__yer .ah-ik{width:64px;height:64px}
 .ah-tur.ah-tur--foto h3{margin:18px 22px 6px}.ah-tur.ah-tur--foto p{margin:0 22px 22px}
 .ah-yan-foto{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--ah-yaricap);margin:6px 0 22px}
 .ah-metin__foto{display:block;width:100%;height:auto;border-radius:var(--ah-yaricap);margin-bottom:28px}

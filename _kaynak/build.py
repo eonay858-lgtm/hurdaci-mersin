@@ -170,6 +170,12 @@ def foto_hazirla(ad):
         return None
     from PIL import Image, ImageDraw, ImageFont
     im = Image.open(kaynak).convert("RGB")
+    oran = {"hero": 4 / 3, "tarti": 3 / 2}.get(ad, 16 / 10 if ad not in FOTO_GEN else None)
+    if oran:   # sayfadaki alanın oranına ortadan kırp (damga kesilmesin)
+        if im.width / im.height > oran:
+            w = round(im.height * oran); x = (im.width - w) // 2; im = im.crop((x, 0, x + w, im.height))
+        else:
+            h = round(im.width / oran); y = (im.height - h) // 2; im = im.crop((0, y, im.width, y + h))
     gen = FOTO_GEN.get(ad, 640)
     if im.width > gen:
         im = im.resize((gen, round(im.height * gen / im.width)), Image.LANCZOS)
@@ -201,12 +207,16 @@ def img(ad, alt, cls="", ilk=False):
 def ana():
     def tur_ust(k, a):
         r = img(k, f"{a} hurdası", "ah-tur__foto")
-        return r or f'<span class="ah-tur__ik">{ikon(k)}</span>'
+        if r:
+            return r
+        if any(t[0] in FOTO for t in C.TURLER):   # diğer kartlarda foto var: aynı oranda petek panel
+            return f'<span class="ah-tur__yer">{ikon(k)}</span>'
+        return f'<span class="ah-tur__ik">{ikon(k)}</span>'
     turler = "".join(
-        f'<li class="ah-tur{" ah-tur--foto" if k in FOTO else ""}">{tur_ust(k, a)}<h3>{E(a)} hurdası</h3><p>{E(t)}</p></li>'
+        f'<li class="ah-tur{" ah-tur--foto" if any(t[0] in FOTO for t in C.TURLER) else ""}">{tur_ust(k, a)}<h3>{E(a)} hurdası</h3><p>{E(t)}</p></li>'
         for k, a, t in C.TURLER)
-    hero = img("hero", "Mersin'de adresten hurda alımı: hurdanın araca yüklenmesi", "ah-kahraman__foto", ilk=True)
-    tarti = img("tarti", "Hurdanın türüne göre ayrılıp dijital kantarda tartılması", "ah-yan-foto")
+    hero = img("hero", "Hurda sahasında türlerine ayrılmış metal hurdaları", "ah-kahraman__foto", ilk=True)
+    tarti = img("tarti", "Konteynerde türüne göre ayrılmış motor ve alüminyum parçaları", "ah-yan-foto")
     adim = "".join(f'<li><b>{i}</b><h3>{E(a)}</h3><p>{E(t)}</p></li>' for i, (a, t) in enumerate(C.ADIMLAR, 1))
     neden = "".join(f'<li>{ikon(k)}<div><h3>{E(a)}</h3><p>{E(t)}</p></div></li>' for k, a, t in C.NEDEN)
     ilce = "".join(f'<li>{ikon("konum")}{E(i)}</li>' for i in C.ILCELER)
@@ -306,7 +316,7 @@ def hakkimizda():
     return sayfa("hakkimizda.html", "Hakkımızda | Arı Hurda Metal Mersin",
                  "Arı Hurda Metal, Mersin'in tüm ilçelerinde adresten hurda alımı yapar. Çalışma şeklimiz ve aldığımız hurda türleri.",
                  "Hakkımızda", f"""
-{img("yukleme", "Arı Hurda Metal ekibinin hurdayı kamyonete yüklemesi", "ah-metin__foto")}
+{img("yukleme", "Mersin'de bir adresten alınan hurdanın kamyona yüklenmesi", "ah-metin__foto")}
 <p><strong>Arı Hurda Metal</strong>, Mersin'de ev, işyeri, şantiye ve fabrikalardan hurda alımı yapar. Hurdayı adresinizden alır, yerinde türlerine ayırıp tartar, ödemeyi kapıda yaparız.</p>
 <h2>Ne alıyoruz?</h2>
 <p>{", ".join(t[1].lower() if t[0] not in ("sari",) else "sarı (pirinç)" for t in C.TURLER)} hurdaları.</p>
