@@ -157,11 +157,56 @@ def sema():
     return "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (d, s))
 
 
+# ---------- görseller: _kaynak/gorsel/<ad>.jpg|png varsa foto/<ad>.jpg üretilir ----------
+GORSEL = os.path.join(KAYNAK, "gorsel")
+FOTO_GEN = {"hero": 1100, "tarti": 900, "yukleme": 1000}   # diğerleri (tür kartları) 640
+
+
+def foto_hazirla(ad):
+    """Kaynak varsa küçült + alan adı damgası, (yol, gen, yuk) döndür; yoksa None."""
+    kaynak = next((os.path.join(GORSEL, ad + u) for u in (".jpg", ".jpeg", ".png", ".webp")
+                   if os.path.exists(os.path.join(GORSEL, ad + u))), None)
+    if not kaynak:
+        return None
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.open(kaynak).convert("RGB")
+    gen = FOTO_GEN.get(ad, 640)
+    if im.width > gen:
+        im = im.resize((gen, round(im.height * gen / im.width)), Image.LANCZOS)
+    if ad in FOTO_GEN:   # büyük fotoğraflara küçük alan adı damgası
+        d = ImageDraw.Draw(im, "RGBA")
+        f = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", max(14, im.width // 45))
+        yazi = C.ALAN.replace("https://", "")
+        w = d.textlength(yazi, font=f)
+        x, y = im.width - w - 18, 14
+        d.rounded_rectangle([x - 10, y - 4, x + w + 10, y + f.size + 10], 8, fill=(27, 29, 33, 150))
+        d.text((x, y), yazi, font=f, fill=(245, 179, 1, 255))
+    os.makedirs(os.path.join(KOK, "foto"), exist_ok=True)
+    im.save(os.path.join(KOK, "foto", ad + ".jpg"), quality=80, optimize=True, progressive=True)
+    return (f"foto/{ad}.jpg", im.width, im.height)
+
+
+FOTO = {}
+
+
+def img(ad, alt, cls="", ilk=False):
+    f = FOTO.get(ad)
+    if not f:
+        return ""
+    yuk = 'fetchpriority="high"' if ilk else 'loading="lazy" decoding="async"'
+    return f'<img class="{cls}" src="{f[0]}" width="{f[1]}" height="{f[2]}" alt="{E(alt)}" {yuk}>'
+
+
 # ---------- ana sayfa ----------
 def ana():
+    def tur_ust(k, a):
+        r = img(k, f"{a} hurdası", "ah-tur__foto")
+        return r or f'<span class="ah-tur__ik">{ikon(k)}</span>'
     turler = "".join(
-        f'<li class="ah-tur"><span class="ah-tur__ik">{ikon(k)}</span><h3>{E(a)} hurdası</h3><p>{E(t)}</p></li>'
+        f'<li class="ah-tur{" ah-tur--foto" if k in FOTO else ""}">{tur_ust(k, a)}<h3>{E(a)} hurdası</h3><p>{E(t)}</p></li>'
         for k, a, t in C.TURLER)
+    hero = img("hero", "Mersin'de adresten hurda alımı: hurdanın araca yüklenmesi", "ah-kahraman__foto", ilk=True)
+    tarti = img("tarti", "Hurdanın türüne göre ayrılıp dijital kantarda tartılması", "ah-yan-foto")
     adim = "".join(f'<li><b>{i}</b><h3>{E(a)}</h3><p>{E(t)}</p></li>' for i, (a, t) in enumerate(C.ADIMLAR, 1))
     neden = "".join(f'<li>{ikon(k)}<div><h3>{E(a)}</h3><p>{E(t)}</p></div></li>' for k, a, t in C.NEDEN)
     ilce = "".join(f'<li>{ikon("konum")}{E(i)}</li>' for i in C.ILCELER)
@@ -181,6 +226,7 @@ def ana():
 </div>
 <ul class="ah-rozetler"><li>Adresten alım</li><li>Yerinde tartım</li><li>Kapıda ödeme</li></ul>
 </div>
+<div class="ah-kahraman__yan{' ah-kahraman__yan--foto' if hero else ''}">{hero}
 <aside class="ah-kart" aria-label="Hızlı bilgi">
 <p class="ah-kart__ust">Hurda satmak için</p>
 <ol class="ah-kart__liste">
@@ -190,6 +236,7 @@ def ana():
 </ol>
 <a class="ah-kart__tel" href="{TEL_HREF}" data-olay="arama_tiklama"><small>Arı Hurda Metal</small>{C.TEL}</a>
 </aside>
+</div>
 </div>
 </section>
 
@@ -211,7 +258,7 @@ def ana():
 <section class="ah-bolum" id="neden">
 <div class="ah-kap ah-iki">
 <header class="ah-baslik ah-baslik--sol"><p class="ah-ust-yazi">Çalışma şeklimiz</p><h2>Hurdayı satarken bilmeniz gerekenler</h2><p>Hurdanın değeri türüne ve temizliğine göre değişir. Karışık hurdayı yerinde türlerine ayırıyor, her birini ayrı tartıyoruz.</p>
-<a class="ah-btn ah-btn--koyu" href="{TEL_HREF}" data-olay="arama_tiklama">{ikon("tel")}Fiyat için arayın</a></header>
+{tarti}<a class="ah-btn ah-btn--koyu" href="{TEL_HREF}" data-olay="arama_tiklama">{ikon("tel")}Fiyat için arayın</a></header>
 <ul class="ah-neden">{neden}</ul>
 </div>
 </section>
@@ -259,6 +306,7 @@ def hakkimizda():
     return sayfa("hakkimizda.html", "Hakkımızda | Arı Hurda Metal Mersin",
                  "Arı Hurda Metal, Mersin'in tüm ilçelerinde adresten hurda alımı yapar. Çalışma şeklimiz ve aldığımız hurda türleri.",
                  "Hakkımızda", f"""
+{img("yukleme", "Arı Hurda Metal ekibinin hurdayı kamyonete yüklemesi", "ah-metin__foto")}
 <p><strong>Arı Hurda Metal</strong>, Mersin'de ev, işyeri, şantiye ve fabrikalardan hurda alımı yapar. Hurdayı adresinizden alır, yerinde türlerine ayırıp tartar, ödemeyi kapıda yaparız.</p>
 <h2>Ne alıyoruz?</h2>
 <p>{", ".join(t[1].lower() if t[0] not in ("sari",) else "sarı (pirinç)" for t in C.TURLER)} hurdaları.</p>
@@ -347,6 +395,13 @@ def yaz(ad, metin):
 
 
 def main():
+    if os.path.isdir(os.path.join(KOK, "foto")):
+        shutil.rmtree(os.path.join(KOK, "foto"))
+    for ad in ["hero", "tarti", "yukleme"] + [t[0] for t in C.TURLER]:
+        r = foto_hazirla(ad)
+        if r:
+            FOTO[ad] = r
+    print("görseller:", ", ".join(FOTO) or "yok")
     sayfalar = {"index.html": ana(), "hakkimizda.html": hakkimizda(), "iletisim.html": iletisim(),
                 "gizlilik.html": gizlilik(), "cerez.html": cerez(), "404.html": yok()}
     for ad, m in sayfalar.items():

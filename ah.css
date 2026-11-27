@@ -60,6 +60,18 @@ img,svg{max-width:100%}
 .ah-kart__tel{display:block;text-decoration:none;background:var(--ah-gece);color:var(--ah-bal);border-radius:14px;padding:14px 18px;font:800 1.6rem Outfit,sans-serif}
 .ah-kart__tel small{display:block;font:500 .8rem Figtree,sans-serif;color:#bdb8ab}
 
+/* fotoğraflar (varsa) */
+.ah-kahraman__yan--foto{position:relative}
+.ah-kahraman__foto{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px -25px rgba(0,0,0,.7)}
+.ah-kahraman__yan--foto .ah-kart{position:relative;margin:-90px 0 0 -40px;max-width:330px;padding:20px 22px}
+.ah-kahraman__yan--foto .ah-kart__liste{gap:8px;margin-bottom:14px}
+.ah-kahraman__yan--foto .ah-kart__tel{font-size:1.35rem;padding:10px 16px}
+.ah-tur.ah-tur--foto{padding:0;overflow:hidden}
+.ah-tur__foto{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.ah-tur.ah-tur--foto h3{margin:18px 22px 6px}.ah-tur.ah-tur--foto p{margin:0 22px 22px}
+.ah-yan-foto{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--ah-yaricap);margin:6px 0 22px}
+.ah-metin__foto{display:block;width:100%;height:auto;border-radius:var(--ah-yaricap);margin-bottom:28px}
+
 /* bölümler */
 .ah-bolum{position:relative;overflow:hidden;padding-block:84px}
 .ah-bolum--koyu{background:var(--ah-gece);color:#d9d4c7}
@@ -141,6 +153,7 @@ img,svg{max-width:100%}
  .ah-iki{grid-template-columns:1fr;gap:32px}
  .ah-kahraman__ic{grid-template-columns:1fr;gap:36px}
  .ah-kart{max-width:520px}
+ .ah-kahraman__yan--foto .ah-kart{margin:-70px 16px 0;max-width:none}
 }
 @media (max-width:860px){
  .ah-ust__tel{display:none}
